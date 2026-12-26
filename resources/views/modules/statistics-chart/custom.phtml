@@ -229,10 +229,7 @@ use Fisharebest\Webtrees\Tree;
         </div>
 
         <p>
-            <button type="submit" class="btn btn-primary">
-                <?= view('icons/save') ?>
-                <?= I18N::translate('show the chart') ?>
-            </button>
+            <?= view('components/apply') ?>
         </p>
 
         <?= csrf_field() ?>

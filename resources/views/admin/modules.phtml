@@ -44,8 +44,9 @@ use Fisharebest\Collection\Collection;
 
             <?= I18N::translate('Preferences exist for the module “%s”, but this module no longer exists.', $module_name) ?>
 
-            <button type="submit" class="btn btn-secondary">
-                <?= I18N::translate('Delete the preferences for this module.') ?>
+            <button type="submit" class="btn btn-danger">
+                <?= view('icons/delete') ?>
+                <?= I18N::translate('delete') ?>
             </button>
 
             <?= csrf_field() ?>

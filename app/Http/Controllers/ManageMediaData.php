@@ -237,7 +237,7 @@ final class ManageMediaData
 
                     $delete_button = '<button type="button" class="btn btn-outline-danger" data-wt-confirm="' . I18N::translate('Are you sure you want to delete “%s”?', e($row[0])) . '" data-wt-post-url="' . e(route(DeletePath::class, [
                             'path' => $row[0],
-                        ])) . '">' . I18N::translate('Delete') . '</button>';
+                        ])) . '">' . view('icons/delete') . ' ' . I18N::translate('delete') . '</button>';
 
                     return [
                         $this->mediaFileInfo($data_filesystem, $row[0]) . $delete_button,

@@ -194,6 +194,7 @@ use Fisharebest\Collection\Collection;
                 <br>
                 <?= /* I18N: Last checked X hours ago. */ I18N::translate('Last checked %s.', $latest_version_timestamp->diffForHumans()) ?>
                 <a href="#" class="btn btn-primary" data-wt-post-url="<?= e(route(CheckForNewVersionNow::class)) ?>">
+                    <?= view('icons/sync') ?>
                     <?= /* I18N: button label */ I18N::translate('check now') ?>
                 </a>
             </p>
@@ -215,6 +216,7 @@ use Fisharebest\Collection\Collection;
                 <?= /* I18N: Last checked X hours ago. */ I18N::translate('Last checked %s.', $latest_version_timestamp->diffForHumans()) ?>
                 <?php if ($latest_version_timestamp->getTimestamp() + 60 < $now) : ?>
                     <a href="#" class="btn btn-primary" data-wt-post-url="<?= e(route(CheckForNewVersionNow::class)) ?>">
+                        <?= view('icons/sync') ?>
                         <?= /* I18N: button label */ I18N::translate('check now') ?>
                     </a>
                 <?php endif ?>

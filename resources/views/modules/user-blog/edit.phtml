@@ -65,10 +65,12 @@ use Fisharebest\Webtrees\Tree;
 
         <div class="col-sm-9">
             <button class="btn btn-primary" type="submit">
+                <?= view('icons/save') ?>
                 <?= I18N::translate('save') ?>
             </button>
 
             <a class="btn btn-secondary" href="<?= e(route(UserPage::class, ['tree' => $tree->name()])) ?>">
+                <?= view('icons/cancel') ?>
                 <?= I18N::translate('cancel') ?>
             </a>
         </div>

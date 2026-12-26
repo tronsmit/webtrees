@@ -50,7 +50,10 @@ use Fisharebest\Collection\Collection;
                 <?php endforeach ?>
             </select>
 
-            <button type="submit" class="btn btn-primary"><?= I18N::translate('Send') ?></button>
+            <button type="submit" class="btn btn-primary">
+                <?= view('icons/email') ?>
+                <?= I18N::translate('send') ?>
+            </button>
         </div>
         <?= csrf_field() ?>
     </form>
@@ -135,9 +138,9 @@ use Fisharebest\Collection\Collection;
                                     ]);
                                     ?>
 
-                                    <a class="btn btn-primary" href="<?= e($reply_url) ?>"
-                                       title="<?= I18N::translate('Reply') ?>">
-                                        <?= I18N::translate('Reply') ?>
+                                    <a class="btn btn-primary" href="<?= e($reply_url) ?>">
+                                        <?= view('icons/reply') ?>
+                                        <?= I18N::translate('reply') ?>
                                     </a>
                                 <?php } ?>
                                 <button
@@ -148,7 +151,8 @@ use Fisharebest\Collection\Collection;
                                     data-wt-single-message-delete
                                     data-wt-single-message-form="#messageform"
                                 >
-                                    <?= I18N::translate('Delete') ?>
+                                    <?= view('icons/delete') ?>
+                                    <?= I18N::translate('delete') ?>
                                 </button>
                             </div>
                         </td>
@@ -159,10 +163,11 @@ use Fisharebest\Collection\Collection;
         <p>
             <button
                 type="submit"
-                class="btn btn-primary"
+                class="btn btn-danger"
                 data-wt-confirm="<?= I18N::translate('Are you sure you want to delete this message? It cannot be retrieved later.') ?>"
             >
-                <?= I18N::translate('Delete selected messages') ?>
+                <?= view('icons/delete') ?>
+                <?= I18N::translate('delete selected messages') ?>
             </button>
         </p>
     <?php endif ?>

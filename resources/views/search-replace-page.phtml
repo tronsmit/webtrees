@@ -50,7 +50,10 @@ use Fisharebest\Webtrees\Tree;
     <div class="row">
         <label class="col-sm-3 col-form-label wt-page-options-label"></label>
         <div class="col-sm-9 wt-page-options-value">
-            <input class="btn btn-primary" type="submit" value="<?= /* I18N: A button label. */ I18N::translate('replace') ?>">
+            <button class="btn btn-primary" type="submit">
+                <?= view('icons/sync') ?>
+                <?= I18N::translate('update all') ?>
+            </button>
         </div>
     </div>
 

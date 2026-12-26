@@ -66,11 +66,13 @@ use Fisharebest\Webtrees\PlaceLocation;
 
             <div class="mt-3">
                 <button class="btn btn-primary" type="submit">
+                    <?= view('icons/save') ?>
                     <?= /* I18N: A button label. */
                     I18N::translate('save')
                     ?>
                 </button>
                 <a class="btn btn-secondary" href="<?= e($url) ?>">
+                    <?= view('icons/cancel') ?>
                     <?= I18N::translate('cancel') ?>
                 </a>
             </div>
