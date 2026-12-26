@@ -16,6 +16,22 @@
 import { requireDatasetValue, requireElement } from '../dom';
 
 /**
+ * @param {ParentNode} root
+ */
+export function initializeOptionalFields(root) {
+  root.querySelectorAll('button[data-wt-optional-fields]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const selector = requireDatasetValue(button, 'wtOptionalFields', 'optional fields selector');
+      const fields = requireElement(document, selector, HTMLFieldSetElement, 'optional fields');
+      fields.disabled = false;
+      fields.hidden = false;
+      button.remove();
+      fields.querySelector('input:not([type="hidden"]), textarea, select')?.focus();
+    });
+  });
+}
+
+/**
  * Text areas do not support the pattern attribute, so apply it via data-wt-pattern.
  *
  * @param {HTMLFormElement} form

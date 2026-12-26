@@ -31,6 +31,7 @@ import {
   initializeLatLongReformatInputs,
   initializeMediaFileFields,
   initializeNoteStructureControls,
+  initializeOptionalFields,
   initializePasswordToggles,
   initializeReorderButtons,
   initializeRequiredSelectForms,
@@ -127,6 +128,7 @@ export function initializeWebtreesPage() {
     initializeLatLongReformatInputs(root);
     initializeMediaFileFields(root);
     initializeNoteStructureControls(root);
+    initializeOptionalFields(root);
     initializeOnScreenKeyboard({ hideElements, pasteAtCursor, showElements }, root);
     initializePasswordToggles(root);
     initializePedigreeMapPage(root);

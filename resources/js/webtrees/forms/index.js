@@ -14,6 +14,7 @@ export {
   initializePasswordToggles,
   initializeEditNameAddons,
   initializeCopyButtons,
+  initializeOptionalFields,
   initializeShowMoreButtons,
   initializeSingleMessageDeleteButtons,
   initializeCheckboxActionButtons,
