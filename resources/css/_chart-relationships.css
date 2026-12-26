@@ -82,9 +82,10 @@
 }
 
 .wt-relationship-connector-right .wt-relationship-connector-label {
-    top: 0;
+    bottom: calc(50% + 0.5rem);
     left: 0;
     width: 100%;
+    line-height: 1.2;
 }
 
 .wt-relationship-connector-up,
