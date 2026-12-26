@@ -24,7 +24,7 @@ use Fisharebest\Webtrees\Tree;
  */
 ?>
 
-<?php foreach ($favorites as $favorite) : ?>
+<?php foreach ($favorites as $index => $favorite) : ?>
     <div class="pt-2">
         <?php if ($favorite->favorite_type === 'URL') : ?>
             <a href="<?= e($favorite->url) ?>"><b><?= e($favorite->title) ?></b></a>
@@ -40,13 +40,42 @@ use Fisharebest\Webtrees\Tree;
     </div>
 
     <?php if ($can_edit) : ?>
-        <form method="post" action="<?= e(route(ModuleAction::class, ['module' => $module_name, 'action' => 'DeleteFavorite', 'tree' => $tree->name(), 'favorite_id' => $favorite->favorite_id])) ?>">
-            <button type="submit" class="btn btn-link" data-wt-confirm="<?= I18N::translate('Are you sure you want to remove this item from your list of favorites?') ?>">
-                <?= I18N::translate('Remove') ?>
-            </button>
+        <div class="d-flex justify-content-end">
+            <?php if ($favorite->favorite_type === 'URL' || $favorite->record !== null) : ?>
+                <?= view('modules/favorites/edit', [
+                    'id'       => 'edit-favorite-' . $block_id . '-' . $favorite->favorite_id,
+                    'favorite' => $favorite,
+                    'action'   => route(ModuleAction::class, ['module' => $module_name, 'action' => 'EditFavorite', 'tree' => $tree->name(), 'favorite_id' => $favorite->favorite_id]),
+                ]) ?>
+            <?php endif ?>
 
-            <?= csrf_field() ?>
-        </form>
+            <form method="post" action="<?= e(route(ModuleAction::class, ['module' => $module_name, 'action' => 'DeleteFavorite', 'tree' => $tree->name(), 'favorite_id' => $favorite->favorite_id])) ?>">
+                <button type="submit" class="btn btn-link" title="<?= I18N::translate('Remove') ?>" data-wt-confirm="<?= I18N::translate('Are you sure you want to remove this item from your list of favorites?') ?>">
+                    <?= view('icons/delete') ?>
+                    <span class="visually-hidden"><?= I18N::translate('Remove') ?></span>
+                </button>
+
+                <?= csrf_field() ?>
+            </form>
+
+            <?php if (count($favorites) > 1) : ?>
+                <form method="post" action="<?= e(route(ModuleAction::class, ['module' => $module_name, 'action' => 'MoveFavorite', 'tree' => $tree->name(), 'favorite_id' => $favorite->favorite_id])) ?>">
+                    <?php if ($index !== array_key_first($favorites)) : ?>
+                        <button type="submit" class="btn btn-link" name="direction" value="up" title="<?= I18N::translate('Move up') ?>">
+                            <?= view('icons/arrow-up') ?>
+                            <span class="visually-hidden"><?= I18N::translate('Move up') ?></span>
+                        </button>
+                    <?php endif ?>
+                    <?php if ($index !== array_key_last($favorites)) : ?>
+                        <button type="submit" class="btn btn-link" name="direction" value="down" title="<?= I18N::translate('Move down') ?>">
+                            <?= view('icons/arrow-down') ?>
+                            <span class="visually-hidden"><?= I18N::translate('Move down') ?></span>
+                        </button>
+                    <?php endif ?>
+                    <?= csrf_field() ?>
+                </form>
+            <?php endif ?>
+        </div>
     <?php endif ?>
 <?php endforeach ?>
 
