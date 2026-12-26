@@ -74,13 +74,18 @@ class RelativesTabModuleTest extends TestCase
         }
 
         $daughter   = Registry::individualFactory()->make('I1', $tree);
+        $mother     = Registry::individualFactory()->make('I2', $tree);
         $stepfather = Registry::individualFactory()->make('I3', $tree);
         self::assertInstanceOf(Individual::class, $daughter);
+        self::assertInstanceOf(Individual::class, $mother);
         self::assertInstanceOf(Individual::class, $stepfather);
 
         $tab          = new RelativesTabModule();
         $sidebar      = new FamilyNavigatorModule();
         $daughter_tab = $tab->getTabContent($daughter);
+        self::assertStringContainsString('Add a father', $daughter_tab);
+        self::assertStringContainsString('Add a mother', $daughter_tab);
+        self::assertMatchesRegularExpression('~Create a new family\s+Add a husband\s+Add a husband using an existing individual\s+Add a child\s+Link this individual to an existing family as a child, or change their pedigree~', strip_tags($daughter_tab));
         self::assertMatchesRegularExpression('~class="wt-date-difference[^"]*">.*?</div>\s*<div class="wt-relationship-label">\s*herself~s', $daughter_tab);
 
         $navigator = $sidebar->getSidebarContent($daughter);
@@ -94,9 +99,12 @@ class RelativesTabModuleTest extends TestCase
             self::assertStringContainsString('herself', $labels);
         }
 
+        self::assertStringNotContainsString('Re-order families', $tab->getTabContent($mother));
+
         $stepfather_tab = $tab->getTabContent($stepfather);
+        self::assertStringContainsString('Add a husband', $stepfather_tab);
         self::assertStringContainsString('stepdaughter', $stepfather_tab);
         self::assertStringContainsString('stepdaughter', $sidebar->getSidebarContent($stepfather));
-        self::assertStringNotContainsString('Re-order families', $stepfather_tab);
+        self::assertMatchesRegularExpression('~Create a new family\s+Add a father\s+Add a mother\s+Add a wife\s~', strip_tags($stepfather_tab));
     }
 }
