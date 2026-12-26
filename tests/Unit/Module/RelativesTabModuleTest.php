@@ -78,9 +78,16 @@ class RelativesTabModuleTest extends TestCase
         self::assertInstanceOf(Individual::class, $daughter);
         self::assertInstanceOf(Individual::class, $stepfather);
 
-        $tab     = new RelativesTabModule();
-        $sidebar = new FamilyNavigatorModule();
-        foreach ([$tab->getTabContent($daughter), $sidebar->getSidebarContent($daughter)] as $html) {
+        $tab          = new RelativesTabModule();
+        $sidebar      = new FamilyNavigatorModule();
+        $daughter_tab = $tab->getTabContent($daughter);
+        self::assertMatchesRegularExpression('~class="wt-date-difference[^"]*">.*?</div>\s*<div class="wt-relationship-label">\s*herself~s', $daughter_tab);
+
+        $navigator = $sidebar->getSidebarContent($daughter);
+        self::assertMatchesRegularExpression('~class="dropdown wt-relationship-label">\s*<a [^>]+>\s*elder sister~', $navigator);
+        self::assertMatchesRegularExpression('~class="wt-relationship-label">\s*half-brother~', $navigator);
+
+        foreach ([$daughter_tab, $navigator] as $html) {
             $labels = strip_tags($html);
             self::assertMatchesRegularExpression('/Family with foster parents.*Family with parents.*Mother’s family with /s', $labels);
             self::assertMatchesRegularExpression('/\belder sister\b.*\bmother\b.*\bstepfather\b.*\bmother\b.*\bhalf-brother\b/s', $labels);

@@ -53,14 +53,16 @@ $via        = prev($path);
                 ?>
                 <tr class="<?= $row_class ?>">
                     <th scope="row">
-                        <?php if ($individual === $person) : ?>
-                            <?= $relationship_service->nameFromPath([$individual], I18N::language()) ?>
-                            <span class="icon-selected"><?= view('icons/user') ?></span>
-                        <?php elseif ($person === $via) : ?>
-                            <?= $relationship_service->nameFromPath(array_slice($path, 0, -1), I18N::language()) ?>
-                        <?php else : ?>
-                            <?= $relationship_service->nameFromPath([...$path, $person], I18N::language()) ?>
-                        <?php endif ?>
+                        <div class="wt-relationship-label">
+                            <?php if ($individual === $person) : ?>
+                                <?= $relationship_service->nameFromPath([$individual], I18N::language()) ?>
+                                <span class="icon-selected"><?= view('icons/user') ?></span>
+                            <?php elseif ($person === $via) : ?>
+                                <?= $relationship_service->nameFromPath(array_slice($path, 0, -1), I18N::language()) ?>
+                            <?php else : ?>
+                                <?= $relationship_service->nameFromPath([...$path, $person], I18N::language()) ?>
+                            <?php endif ?>
+                        </div>
                     </th>
                     <td class="border-0 p-0">
                         <?= view('chart-box', ['individual' => $person]) ?>
@@ -97,14 +99,16 @@ $via        = prev($path);
 
                 <tr class="<?= $row_class ?>">
                     <th scope="row">
-                        <?php if ($individual === $person) : ?>
-                            <?= $relationship_service->nameFromPath([$individual], I18N::language()) ?>
-                            <span class="icon-selected"><?= view('icons/user') ?></span>
-                        <?php elseif ($person === $via) : ?>
-                            <?= $relationship_service->nameFromPath(array_slice($path, 0, -1), I18N::language()) ?>
-                        <?php else : ?>
-                            <?= $relationship_service->nameFromPath([...$path, $person], I18N::language()) ?>
-                        <?php endif ?>
+                        <div class="wt-relationship-label">
+                            <?php if ($individual === $person) : ?>
+                                <?= $relationship_service->nameFromPath([$individual], I18N::language()) ?>
+                                <span class="icon-selected"><?= view('icons/user') ?></span>
+                            <?php elseif ($person === $via) : ?>
+                                <?= $relationship_service->nameFromPath(array_slice($path, 0, -1), I18N::language()) ?>
+                            <?php else : ?>
+                                <?= $relationship_service->nameFromPath([...$path, $person], I18N::language()) ?>
+                            <?php endif ?>
+                        </div>
                     </th>
                     <td class="border-0 p-0">
                         <?= view('chart-box', ['individual' => $person]) ?>
@@ -215,12 +219,14 @@ $via        = prev($path);
                             </div>
                         <?php endif ?>
 
-                        <?php if ($individual === $person) : ?>
-                            <?= $relationship_service->nameFromPath([$individual], I18N::language()) ?>
-                            <span class="icon-selected"><?= view('icons/user') ?></span>
-                        <?php else : ?>
-                            <?= $relationship_service->nameFromPath([...$path, $person], I18N::language()) ?>
-                        <?php endif ?>
+                        <div class="wt-relationship-label">
+                            <?php if ($individual === $person) : ?>
+                                <?= $relationship_service->nameFromPath([$individual], I18N::language()) ?>
+                                <span class="icon-selected"><?= view('icons/user') ?></span>
+                            <?php else : ?>
+                                <?= $relationship_service->nameFromPath([...$path, $person], I18N::language()) ?>
+                            <?php endif ?>
+                        </div>
                     </th>
                     <td class="border-0 p-0">
                         <?= view('chart-box', ['individual' => $person]) ?>

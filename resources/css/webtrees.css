@@ -876,6 +876,11 @@ div.faq_body {
     color: #fff;
 }
 
+/* Family tab and Family navigator */
+.wt-relationship-label::first-letter {
+    text-transform: capitalize;
+}
+
 /* Sidebar - Family navigator */
 .wt-family-navigator-dropdown {
     background: #edf7fd;
